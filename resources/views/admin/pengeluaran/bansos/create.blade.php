@@ -1,0 +1,57 @@
+@extends('admin.layout.app')
+
+@section('title', 'Tambah Pengeluaran Bansos')
+
+@section('content')
+<div class="container">
+    <h3 class="mb-4">Tambah Pengeluaran Bansos</h3>
+
+    <form action="{{ route('pengeluaran_bansos.store') }}" method="POST">
+        @csrf
+        <div class="mb-3">
+            <label for="tanggal">Tanggal</label>
+            <input type="date" name="tanggal" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="id_anggota">Nama Anggota</label>
+            <select name="id_anggota" class="form-control" required>
+                <option value="">-- Pilih Anggota --</option>
+                @foreach($anggotas as $anggota)
+                    <option value="{{ $anggota->id }}">{{ $anggota->nama }}</option>
+                @endforeach
+            </select>
+        </div>
+
+
+
+        <div class="mb-3">
+            <label for="jumlah">Jumlah</label>
+            <input type="number" name="jumlah" class="form-control" required>
+        </div>
+        <div class="mb-3">
+    <label for="lama_pinjaman">Lama Pinjaman (bulan)</label>
+    <input type="number" name="lama_pinjaman" class="form-control"  min="1" max="60" required>
+</div>
+
+        <button type="submit" class="btn btn-success">Simpan</button>
+        <a href="{{ route('pengeluaran_bansos.index') }}" class="btn btn-secondary">Kembali</a>
+    </form>
+</div>
+@endsection
+
+@section('scripts')
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        @if ($errors->any())
+            Swal.fire({
+                icon: 'error',
+                title: 'Gagal!',
+                html: `{!! implode('<br>', $errors->all()) !!}`,
+                confirmButtonColor: '#d33'
+            });
+        @endif
+    });
+</script>
+@endsection
